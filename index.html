@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextGen UBE 2027 9-Hour Pacing &amp; Jurisdiction Calculator (Free)</title>
+  <meta name="description" content="Free 2027 NextGen UBE Bar Exam pacing, 22-jurisdiction adoption checker, 72-hour NCBE cutoff tracker, and 8-subject study hours calculator for Feb and July 2027." />
+  <meta property="og:title" content="NextGen UBE 2027 9-Hour Pacing &amp; Jurisdiction Calculator (Free)" />
+  <meta property="og:description" content="Check your NextGen UBE adoption cohort, 72-hour NCBE secure browser deadline, 9-hour exam pacing (49% MCQ / 21% IQS / 30% PT), and 8-subject study hours." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121b2e;
+      --card-2: #18243d;
+      --border: #253554;
+      --text: #eef2ff;
+      --muted: #9fb0d0;
+      --accent: #38bdf8;
+      --gold: #f5b942;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #122a47 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 20px; font-size: 13px; color: var(--muted);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(56,189,248,0.14); color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.35);
+      padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 12px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .nav-link { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border); }
+    .nav-link:hover { color: var(--text); }
+    h1 { font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: 1.18; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 1.02rem; max-width: 800px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+    .card h2 { font-size: 1.08rem; margin: 0 0 14px; color: var(--text); }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    select, input[type="date"] {
+      width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 15px; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .range-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--accent); font-weight: 700; }
+    .toggle-row {
+      display: flex; align-items: center; gap: 10px; margin-top: 14px;
+      background: var(--card-2); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      cursor: pointer; font-size: 13.5px;
+    }
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi .k-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi .k-val { font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
+    .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .status-pill {
+      display: inline-block; padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 12.5px; margin-bottom: 14px;
+    }
+    .ok { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+    .bad { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+    .deadlines {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 18px;
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25);
+      border-radius: 12px; padding: 12px; font-size: 13px;
+    }
+    @media (max-width: 640px) { .deadlines { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; margin-bottom: 18px; }
+    th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--border); font-size: 12px; }
+    td { padding: 9px 6px; border-bottom: 1px solid rgba(37,53,84,0.55); vertical-align: middle; }
+    .bar-bg { background: #0e1627; height: 8px; border-radius: 999px; overflow: hidden; min-width: 70px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; }
+    .note-box {
+      background: rgba(245,185,66,0.10); border: 1px solid rgba(245,185,66,0.35);
+      border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #fde68a; margin-top: 10px;
+    }
+    .cta-box {
+      margin-top: 22px; background: linear-gradient(135deg, #172542 0%, #10192d 100%);
+      border: 1px solid rgba(56,189,248,0.45); border-radius: 16px; padding: 22px;
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+    }
+    @media (max-width: 720px) { .cta-box { grid-template-columns: 1fr; } }
+    .cta-box h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--accent); }
+    .cta-box p { margin: 0; color: var(--muted); font-size: 14px; }
+    .btn-col { display: flex; flex-direction: column; gap: 10px; min-width: 245px; }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none; font-weight: 700;
+      padding: 12px 18px; border-radius: 10px; font-size: 14.5px; transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #081220; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .faq { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .faq { grid-template-columns: 1fr; } }
+    .faq .card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--text); }
+    .faq .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="badge">NextGen UBE 2027 • 8 Subjects • 9-Hour Exam (3×3 Hrs)</span>
+      <div class="nav-links">
+        <a class="nav-link" href="../lsat-2027-study-calculator/">LSAT 2027 →</a>
+        <a class="nav-link" href="../cfa-2027-study-calculator/">CFA 2027 →</a>
+        <a class="nav-link" href="../pmp-2027-study-calculator/">PMP 2027 →</a>
+        <a class="nav-link" href="../usmle-step1-2027-study-calculator/">USMLE Step 1 →</a>
+      </div>
+    </div>
+
+    <h1>NextGen UBE 2027 9-Hour Pacing &amp; Jurisdiction Calculator</h1>
+    <p class="sub">Verify your jurisdiction's NextGen adoption wave, calculate your mandatory 72-hour NCBE secure browser cutoff, simulate your weighted 49% MCQ / 21% IQS / 30% PT readiness, and map your 8-subject study hours.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Jurisdiction &amp; 2027 Sitting</h2>
+        <label for="jurisdiction">Jurisdiction Adoption Cohort</label>
+        <select id="jurisdiction">
+          <option value="j26" selected>July 2026 Launch (10): CT, GU, ID, MD, MO, MP, OR, PW, VI, WA</option>
+          <option value="j27">July 2027 Expansion (12): AZ, IA, KY, MN, NE, NM, ND, OK, SD, TN, VT, WY</option>
+          <option value="f28">Feb 2028 Wave (4): DE, DC, IL, MT</option>
+          <option value="j28">July 2028 Wave (26): NY, TX, CA, FL, CO, MA, NJ, OH, PA, VA &amp; more</option>
+        </select>
+
+        <label for="examWindow">2027 NextGen Exam Window</label>
+        <select id="examWindow">
+          <option value="2027-02-23">Feb 23–24, 2027 Sitting</option>
+          <option value="2027-07-27" selected>July 27–28, 2027 Sitting</option>
+          <option value="custom">Custom Exam Date</option>
+        </select>
+
+        <div id="customDateWrap" style="display:none;">
+          <label for="customDate">Custom Exam Date</label>
+          <input type="date" id="customDate" value="2027-07-27" />
+        </div>
+
+        <label for="targetHours">Total Target Bar Prep Hours</label>
+        <div class="range-row"><span>250 hrs</span><span id="targetHoursVal">400 hrs</span><span>600 hrs</span></div>
+        <input type="range" id="targetHours" min="250" max="600" step="10" value="400" />
+
+        <label for="weeklyHours">Realistic Weekly Study Hours</label>
+        <div class="range-row"><span>15 hrs/wk</span><span id="weeklyHoursVal">40 hrs/wk</span><span>60 hrs/wk</span></div>
+        <input type="range" id="weeklyHours" min="15" max="60" step="1" value="40" />
+
+        <h2 style="margin-top:20px;">2. Weighted Score Check (49 / 21 / 30)</h2>
+        <label for="mcqPct">Standalone MCQs Accuracy (49% Weight)</label>
+        <div class="range-row"><span>40%</span><span id="mcqPctVal">68%</span><span>95%</span></div>
+        <input type="range" id="mcqPct" min="40" max="95" step="1" value="68" />
+
+        <label for="iqsPct">Integrated Question Sets Accuracy (21% Weight)</label>
+        <div class="range-row"><span>40%</span><span id="iqsPctVal">65%</span><span>95%</span></div>
+        <input type="range" id="iqsPct" min="40" max="95" step="1" value="65" />
+
+        <label for="ptPct">Performance Tasks Score (30% Weight)</label>
+        <div class="range-row"><span>40%</span><span id="ptPctVal">66%</span><span>95%</span></div>
+        <input type="range" id="ptPct" min="40" max="95" step="1" value="66" />
+
+        <label class="toggle-row">
+          <input type="checkbox" id="legacyToggle" checked />
+          <span><strong>Show Legacy UBE Drops:</strong> Flag the 4 subjects dropped from cold memorization</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div id="statusPill" class="status-pill ok">On Track</div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="k-label">Weeks Left</div>
+            <div class="k-val" id="weeksLeft">--</div>
+            <div class="k-sub" id="daysLeft">-- days</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Required Pace</div>
+            <div class="k-val" id="reqPace">--</div>
+            <div class="k-sub">hrs/wk needed</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Weighted Score</div>
+            <div class="k-val" id="weightedPct">--</div>
+            <div class="k-sub" id="scoreBand">49/21/30 composite</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">72-Hr Cutoff</div>
+            <div class="k-val" id="cutoffDate" style="font-size:1.05rem;padding-top:4px;">--</div>
+            <div class="k-sub">Browser + Agreement</div>
+          </div>
+        </div>
+
+        <div class="deadlines">
+          <div><strong>Cohort Status:</strong><br><span id="cohortStatus">Active in Feb &amp; Jul 2027</span></div>
+          <div><strong>Typical Cutoff:</strong><br><span>610–620 (500–750 scale)</span></div>
+          <div><strong>Section Structure:</strong><br><span>3 × 3-Hr Sections (9 Hrs)</span></div>
+        </div>
+
+        <h2>3. 9-Hour Exam-Day Pacing Breakdown (Per 3-Hour Section)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Question Format</th>
+              <th>Weight</th>
+              <th>Volume (Per Sec / Total)</th>
+              <th>Target Pace</th>
+              <th>Time / 3-Hr Sec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Standalone MCQs</strong> (Select-1-of-4 &amp; Select-2-of-6)</td>
+              <td><strong>49%</strong></td>
+              <td>40 / sec (120 total; 20 pretest)</td>
+              <td>1.8 min/Q</td>
+              <td>72 min</td>
+            </tr>
+            <tr>
+              <td><strong>Integrated Question Sets (IQS)</strong></td>
+              <td><strong>21%</strong></td>
+              <td>2 / sec (6 total; 1 pretest)</td>
+              <td>24 min/set</td>
+              <td>48 min</td>
+            </tr>
+            <tr>
+              <td><strong>Performance Tasks (PT)</strong></td>
+              <td><strong>30%</strong></td>
+              <td>1 / sec (3 total; case file + library)</td>
+              <td>60 min/PT</td>
+              <td>60 min</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>4. 8 Foundational Concepts Hour Split (2026–Feb 2028)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Foundational Concept (Starred Black-Letter Rules First)</th>
+              <th>Target Hrs</th>
+              <th>Allocation</th>
+            </tr>
+          </thead>
+          <tbody id="subjectTable"></tbody>
+        </table>
+
+        <div id="legacyNote" class="note-box">
+          <strong>Dropped from Legacy MEE Cold Memorization (July 2026–Feb 2028):</strong> Conflict of Laws, Secured Transactions, Family Law*, and Trusts &amp; Estates*. <em>(*Family Law &amp; Trusts/Estates still appear inside skills questions with provided legal resources; Family Law becomes a 9th Foundational Concept in July 2028.)</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h3>Want All 8 Foundational Concepts, 7 Lawyering Skills &amp; 9-Hour Pacing Pre-Built?</h3>
+        <p>Stop studying from outdated 12-subject UBE spreadsheets. Get the <strong>NextGen UBE 2027 Bar Exam Study OS (Notion Free + Excel)</strong> with 32 Starred/Unstarred trackers, Select-2-of-6 Spaced-Repetition Mistake Bank (+2/+5/+14d), 22-State &amp; 72-Hour Compliance Hub, and 10-Week Study Playbook — or grab the free 2-page checklist first.</p>
+      </div>
+      <div class="btn-col">
+        <a class="btn btn-primary" href="https://grumpster21.gumroad.com/l/nextgen-ube-2027-study-os" target="_blank" rel="noopener">Get Full NextGen Study OS ($39)</a>
+        <a class="btn btn-secondary" href="https://grumpster21.gumroad.com/l/nextgen-ube-2027-checklist" target="_blank" rel="noopener">Download Free Blueprint Checklist ($0+)</a>
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="card">
+        <h3>Why Performance Tasks (30%) Make or Break NextGen</h3>
+        <p>Under the NextGen UBE blueprint, Performance Tasks jump to 30% of your total score—one 60-minute PT in every 3-hour section. Practising at least 6 timed PTs with split-screen library navigation is one of the highest-ROI levers on the 500–750 scale.</p>
+      </div>
+      <div class="card">
+        <h3>Don't Miss the Mandatory 72-Hour NCBE Gate</h3>
+        <p>NCBE enforces a strict 72-hour pre-exam deadline to sign your Candidate Agreement and install/verify the NCBE Secure Testing Browser on your laptop. Missing either step before Tuesday morning can result in denied admission.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Independent study calculator by grumpster21. Not affiliated with, endorsed by, or sponsored by the National Conference of Bar Examiners (NCBE).</span>
+      <span>100% client-side • No account or personal email required</span>
+    </footer>
+  </div>
+
+  <script>
+    const SUBJECTS = [
+      { name: "Civil Procedure", share: 0.13 },
+      { name: "Contract Law", share: 0.13 },
+      { name: "Constitutional Law", share: 0.12 },
+      { name: "Evidence", share: 0.12 },
+      { name: "Torts", share: 0.12 },
+      { name: "Criminal Law & Constitutional Protections", share: 0.11 },
+      { name: "Real Property", share: 0.11 },
+      { name: "Business Associations & Relationships", share: 0.08 },
+      { name: "7 Lawyering Skills + Timed PT/IQS Drills", share: 0.08 }
+    ];
+
+    const COHORT_INFO = {
+      j26: "Active in Feb 23–24 & Jul 27–28, 2027",
+      j27: "Launches July 27–28, 2027 (Legacy UBE in Feb 2027)",
+      f28: "NextGen begins Feb 2028 (Legacy UBE in 2027)",
+      j28: "NextGen begins July 2028 (Legacy UBE in 2027)"
+    };
+
+    const jurisdiction = document.getElementById("jurisdiction");
+    const examWindow = document.getElementById("examWindow");
+    const customDateWrap = document.getElementById("customDateWrap");
+    const customDate = document.getElementById("customDate");
+    const targetHours = document.getElementById("targetHours");
+    const weeklyHours = document.getElementById("weeklyHours");
+    const mcqPct = document.getElementById("mcqPct");
+    const iqsPct = document.getElementById("iqsPct");
+    const ptPct = document.getElementById("ptPct");
+    const legacyToggle = document.getElementById("legacyToggle");
+
+    function update() {
+      const isCustom = examWindow.value === "custom";
+      customDateWrap.style.display = isCustom ? "block" : "none";
+      const examDateStr = isCustom ? customDate.value : examWindow.value;
+      const examDate = new Date(examDateStr + "T08:00:00");
+      const now = new Date();
+      const msPerDay = 86400000;
+      const days = Math.max(1, Math.ceil((examDate - now) / msPerDay));
+      const weeks = Math.max(1, +(days / 7).toFixed(1));
+
+      const tHrs = +targetHours.value;
+      const wHrs = +weeklyHours.value;
+      const m = +mcqPct.value;
+      const i = +iqsPct.value;
+      const p = +ptPct.value;
+
+      document.getElementById("targetHoursVal").textContent = tHrs + " hrs";
+      document.getElementById("weeklyHoursVal").textContent = wHrs + " hrs/wk";
+      document.getElementById("mcqPctVal").textContent = m + "%";
+      document.getElementById("iqsPctVal").textContent = i + "%";
+      document.getElementById("ptPctVal").textContent = p + "%";
+
+      const reqWeekly = +(tHrs / weeks).toFixed(1);
+      const weighted = +(m * 0.49 + i * 0.21 + p * 0.30).toFixed(1);
+      const cutoff = new Date(examDate.getTime() - 3 * msPerDay);
+      const cutoffFmt = cutoff.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+      document.getElementById("weeksLeft").textContent = weeks;
+      document.getElementById("daysLeft").textContent = days + " days remaining";
+      document.getElementById("reqPace").textContent = reqWeekly;
+      document.getElementById("weightedPct").textContent = weighted + "%";
+      document.getElementById("cutoffDate").textContent = cutoffFmt;
+      document.getElementById("cohortStatus").textContent = COHORT_INFO[jurisdiction.value];
+
+      const scoreBand = document.getElementById("scoreBand");
+      if (weighted >= 70) scoreBand.textContent = "Strong readiness (≥70% target)";
+      else if (weighted >= 64) scoreBand.textContent = "Borderline — push MCQ/PT to 70%+";
+      else scoreBand.textContent = "Below target — drill Starred rules";
+
+      const pill = document.getElementById("statusPill");
+      if (wHrs >= reqWeekly && weighted >= 70) {
+        pill.className = "status-pill ok";
+        pill.textContent = `On Track — ${wHrs} hrs/wk pace + ${weighted}% weighted composite (≥70% benchmark)`;
+      } else if (wHrs >= reqWeekly * 0.85 && weighted >= 64) {
+        pill.className = "status-pill warn";
+        pill.textContent = `Borderline — Required pace is ${reqWeekly} hrs/wk; lift Select-2-of-6 & PT accuracy toward 70%`;
+      } else {
+        pill.className = "status-pill bad";
+        pill.textContent = `Action Needed — Needs ${reqWeekly} hrs/wk and higher composite (${weighted}% vs. 70% target)`;
+      }
+
+      const tbody = document.getElementById("subjectTable");
+      tbody.innerHTML = SUBJECTS.map(s => {
+        const hrs = Math.round(tHrs * s.share);
+        return `<tr>
+          <td><strong>${s.name}</strong></td>
+          <td><strong>${hrs}h</strong></td>
+          <td><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(s.share / 0.14 * 100)}%"></div></div></td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("legacyNote").style.display = legacyToggle.checked ? "block" : "none";
+    }
+
+    [jurisdiction, examWindow, customDate, targetHours, weeklyHours, mcqPct, iqsPct, ptPct, legacyToggle].forEach(el => {
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    });
+    update();
+  </script>
+</body>
+</html>
